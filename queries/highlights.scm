@@ -11,7 +11,6 @@
 "test" @keyword
 "with" @keyword
 "|" @keyword.operator
-"~>" @keyword.operator
 "->" @keyword.operator
 "~" @punctuation.delimiter
 
