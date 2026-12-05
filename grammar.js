@@ -59,7 +59,7 @@ module.exports = grammar({
 
     type_params: $ => seq("[", repeat1($.type_var), "]"),
 
-    // Record:  [(:field1 ~ Type) (:field2 ~ Type)]
+    // Record:  [:field1 Type :field2 Type]
     // Variant: [Ctor2 (Ctor1 ~ Type)]
     _type_body: $ => seq("[", repeat($._type_member), "]"),
 
@@ -69,7 +69,7 @@ module.exports = grammar({
       $.variant_ctor_nullary,
     ),
 
-    record_field_decl: $ => seq("(", field("name", $.field_name), "~", $._type_usage, ")"),
+    record_field_decl: $ => seq(field("name", $.field_name), $._type_usage),
 
     variant_ctor_decl: $ => seq("(", field("name", $.type_name), "~", $._type_usage, ")"),
 
@@ -190,13 +190,14 @@ module.exports = grammar({
       "(",
       "match",
       $.match_targets,
+      "with",
       repeat1($.match_arm),
       ")",
     ),
 
-    match_targets: $ => prec.right(repeat1(choice($.identifier, $.qualified_ident))),
+    match_targets: $ => repeat1($._expr),
 
-    match_arm: $ => seq($.pattern_tuple, repeat(seq("|", $.pattern_tuple)), "~>", $._expr),
+    match_arm: $ => seq($.pattern_tuple, repeat(seq("|", $.pattern_tuple)), optional(seq("if", $._expr)), "->", $._expr),
 
     pattern_tuple: $ => repeat1($._pattern),
 
@@ -267,7 +268,7 @@ module.exports = grammar({
     ),
 
     // (A -> B)
-    fun_type_sig: $ => seq("(", $._type_sig, "->", $._type_sig, ")"),
+    fun_type_sig: $ => seq("(", $._type_sig, repeat1(seq("->", $._type_sig)), ")"),
 
     // Option 'a  /  Result 'e 'a
     app_type_sig: $ => prec.right(seq($.type_name, repeat1($._type_sig))),
@@ -294,7 +295,7 @@ module.exports = grammar({
     ),
 
     // (A -> B)
-    fun_type_usage: $ => seq("(", $._type_usage, "->", $._type_usage, ")"),
+    fun_type_usage: $ => seq("(", $._type_usage, repeat1(seq("->", $._type_usage)), ")"),
 
     // (Selector 'm), (Option (Selector 'm))
     parenthesized_type_usage: $ => seq(

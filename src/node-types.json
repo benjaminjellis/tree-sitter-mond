@@ -1278,11 +1278,71 @@
       "required": true,
       "types": [
         {
+          "type": "call_expr",
+          "named": true
+        },
+        {
+          "type": "do_expr",
+          "named": true
+        },
+        {
+          "type": "field_access",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         },
         {
+          "type": "if_expr",
+          "named": true
+        },
+        {
+          "type": "lambda",
+          "named": true
+        },
+        {
+          "type": "let_local",
+          "named": true
+        },
+        {
+          "type": "let_question",
+          "named": true
+        },
+        {
+          "type": "list_lit",
+          "named": true
+        },
+        {
+          "type": "literal",
+          "named": true
+        },
+        {
+          "type": "match_expr",
+          "named": true
+        },
+        {
+          "type": "pipeline_expr",
+          "named": true
+        },
+        {
           "type": "qualified_ident",
+          "named": true
+        },
+        {
+          "type": "record_construct",
+          "named": true
+        },
+        {
+          "type": "record_update",
+          "named": true
+        },
+        {
+          "type": "type_name",
+          "named": true
+        },
+        {
+          "type": "unit_expr",
           "named": true
         }
       ]
@@ -2048,7 +2108,8 @@
   },
   {
     "type": "comment",
-    "named": true
+    "named": true,
+    "extra": true
   },
   {
     "type": "do",
@@ -2156,10 +2217,6 @@
   },
   {
     "type": "~",
-    "named": false
-  },
-  {
-    "type": "~>",
     "named": false
   }
 ]

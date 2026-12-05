@@ -2,7 +2,7 @@
 Type And Pipeline
 ==================
 
-(pub type ['a] Box [(:value ~ 'a)])
+(pub type ['a] Box [:value 'a])
 (let main {}
   (let [x (|> 10 (add 1) (mul 2))]
     (with (Point :x 1 :y 2) :x x)))
@@ -86,7 +86,7 @@ Nested Type Usage
 ==================
 
 (pub type ['m] ContinuePayload
-  [(:selector ~ (Option (Selector 'm)))])
+  [:selector (Option (Selector 'm))])
 
 (pub let continue {state}
   state)
